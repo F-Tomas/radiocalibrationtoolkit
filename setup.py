@@ -72,7 +72,7 @@ required = [
     "pygdsm",
     "wget",
     "pygdsm",
-    "pylfmap",
+    "pylfmap @ git+https://github.com/F-Tomas/pylfmap.git@4eaf20fa82956de53e2dcdfc35ca9f94d4b0dbcd",
     "scikit-learn"
 ]
 

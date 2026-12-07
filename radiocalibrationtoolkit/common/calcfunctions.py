@@ -795,7 +795,7 @@ def get_and_plot_calibration_results(
             frequencies_MHz,
             freq_dependent_slopes,
             yerr=bounds,
-            label="$\mu(f)$",
+            label=r"$\mu(f)$",
             color="k",
         )
 

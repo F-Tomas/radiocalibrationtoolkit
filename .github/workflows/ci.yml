@@ -1,0 +1,24 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: |
+          python -m pip install numpy scipy pandas healpy astropy statsmodels matplotlib lxml tqdm plotly pygdsm wget scikit-learn h5py pytest
+          python -m pip install --no-deps git+https://github.com/F-Tomas/pylfmap.git@1ddca4625884ec1db4e63a528b90d18423a0da20
+      - name: Run numerical tests from source
+        run: python -m pytest -q

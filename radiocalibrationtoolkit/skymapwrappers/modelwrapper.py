@@ -27,11 +27,16 @@ import numpy as np
 import healpy as hp
 import os
 from pygdsm import (
-    GlobalSkyModel2016,
     GlobalSkyModel,
     LowFrequencySkyModel,
     HaslamSkyModel,
 )
+
+# PyGDSM releases expose the 2016 model under different class names.
+try:
+    from pygdsm import GlobalSkyModel2016
+except ImportError:
+    from pygdsm import GlobalSkyModel16 as GlobalSkyModel2016
 from pylfmap import LFmap
 from ..common import *
 

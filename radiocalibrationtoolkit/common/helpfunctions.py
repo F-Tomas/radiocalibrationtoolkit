@@ -744,7 +744,7 @@ def convert_xml_string_to_floats(xml_string):
     floats : ndarray
         NumPy array of float values extracted from the XML string.
     """
-    temp = re.split("\s+", xml_string)
+    temp = re.split(r"\s+", xml_string)
     return np.asarray([v for v in temp if v != ""]).astype(float)
 
 
